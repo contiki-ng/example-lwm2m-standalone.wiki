@@ -40,24 +40,36 @@ int coap_endpoint_parse(const char *text, size_t size, coap_endpoint_t *ep)
 
 ```
 
-3. Finally there is need for a coap_transport
+3. Finally coap_transport needs to be implemented
 
 ```c
-/* Initialisation of the transport */
-void coap_transport_init(void);
-
-/* send a CoAP message to a specified endpoint */
-void coap_send_message(const coap_endpoint_t *ep, const uint8_t *data,
-                       uint16_t length);
-
-/* Get the data-buffer for reception of packets */
+/**
+ * \brief      Returns a common data buffer that can be used when
+ *             generating CoAP messages for transmission. The buffer
+ *             size is at least COAP_MAX_PACKET_SIZE bytes.
+ *
+ *             In Contiki-NG, this corresponds to the uIP buffer.
+ *
+ * \return     A pointer to a data buffer where a CoAP message can be stored.
+ */
 uint8_t *coap_databuf(void);
 
-/* Get length of the data in the buffer */
-uint16_t coap_datalen(void);
+/**
+ * \brief      Send a message to the specified CoAP endpoint
+ * \param ep   A pointer to a CoAP endpoint
+ * \param data A pointer to data to send
+ * \param len  The size of the data to send
+ * \return     The number of bytes sent or negative if an error occurred.
+ */
+int coap_sendto(const coap_endpoint_t *ep, const uint8_t *data, uint16_t len);
 
-/* Get the endpoint of a received CoAP packet */
-const coap_endpoint_t *coap_src_endpoint(void);
+/**
+ * \brief      Initialize the CoAP transport.
+ *
+ *             This function initializes the CoAP transport implementation and
+ *             should only be called by the CoAP engine.
+ */
+void coap_transport_init(void);
 ```
 
 Note that the CoAP transport also needs to call coap_receive() when a packet
