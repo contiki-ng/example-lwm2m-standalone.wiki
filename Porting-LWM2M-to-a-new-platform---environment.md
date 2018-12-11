@@ -14,10 +14,10 @@ ntimer on linux.
 
 ```c
   typedef struct {
-    void     (* init)(void);
-    uint64_t (* uptime)(void);
-    void     (* update)(void);
-  } ntimer_driver_t;
+  void     (* init)(void);
+  uint64_t (* uptime)(void);
+  void     (* update)(void);
+} coap_timer_driver_t;
 ```
 
 2. The coap_endpoint needs to be implemented (support for the addressing using this specific transport)
@@ -67,4 +67,3 @@ arrived. Typically this will be like:
 
 ## Running the POSIX example.
 ...
-
