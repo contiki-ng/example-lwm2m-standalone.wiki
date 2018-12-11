@@ -8,9 +8,7 @@ There are basically two needed things for getting the CoAP and LWM2M stack worki
 
 ## Needed by implementations for any other transport then uIP.
 
-1. The network timer (ntimer) needs to have a full implementation in order to keep all periodic activities
-working in CoAP and LWM2M. There is an example implementation in examples/oma-lwm2m that show how to implement
-ntimer on linux.
+1. The coap timer needs to have a full implementation in order to keep all periodic activities working in CoAP and LWM2M. There is an example implementation in this repository that show how to implement coap timer on linux.
 
 ```c
   typedef struct {
@@ -19,6 +17,11 @@ ntimer on linux.
   void     (* update)(void);
 } coap_timer_driver_t;
 ```
+
+* init will be called to initialise the timer subsystem.
+* uptime returns milliseconds since boot.
+* update is called whenever the list of timers have changed if the implementation needs
+  to setup scheduling of timer ISRs, etc to allow tickless operation.
 
 2. The coap_endpoint needs to be implemented (support for the addressing using this specific transport)
 ```c
@@ -63,7 +66,3 @@ arrived. Typically this will be like:
 ```c
   coap_receive(coap_src_endpoint(), coap_databuf(), coap_datalen());
 ```
-
-
-## Running the POSIX example.
-...
